@@ -10,7 +10,6 @@ html {
   --accent: #006964;
   --edge: #203f6024;
   --hover: #ffffff8f;
-  --light: #89caff32;
   scroll-padding-top: 4rem;
 }
 html[data-mode="dark"] {
@@ -22,7 +21,6 @@ html[data-mode="dark"] {
   --accent: #74e7cf;
   --edge: #aacdff29;
   --hover: #9fc5fa0c;
-  --light: #2365af26;
 }
 body {
   margin: 0;
@@ -41,6 +39,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 dl,
@@ -91,7 +90,7 @@ nav,
   align-items: center;
 }
 .bar {
-  width: min(90%, 72rem);
+  width: min(90%, 84rem);
   margin: auto;
   min-height: 4.9rem;
   gap: 2rem;
@@ -136,20 +135,43 @@ nav a:is(:hover, :focus-visible, [aria-current]):after {
   padding: 0.42rem 1rem;
 }
 #mode {
-  font-weight: 600;
-  color: var(--quiet);
-  padding: 0.5rem 0;
-  min-width: 2.6rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline: -0.6rem;
+  border-radius: 50%;
+}
+#mode svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  overflow: visible;
+}
+#mode .disc {
+  fill: currentColor;
+}
+#mode .rays {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+#mode :is(.disc, .rays) {
+  transform-origin: 12px 12px;
+}
+html:not([data-mode="dark"]) #mode .disc {
+  transform: scale(0.52);
+}
+html:not([data-mode="dark"]) #mode .cut {
+  transform: translate(14px, -14px);
+}
+html[data-mode="dark"] #mode .rays {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
 }
 .hero {
-  text-align: center;
-  position: relative;
-  padding: clamp(4rem, 10vh, 8rem) 5% 0;
-  background: radial-gradient(
-    ellipse 55% 48% at 50% 51%,
-    var(--light),
-    transparent
-  );
+  width: min(90%, 84rem);
+  margin: auto;
+  padding-top: clamp(4rem, 13vh, 8.5rem);
 }
 .role {
   font-size: 0.88rem;
@@ -183,28 +205,19 @@ h1 {
 .links a {
   padding: 0.6rem 0;
 }
-[data-hero-art] {
-  width: 100%;
-  position: relative;
-  height: clamp(6rem, 12vw, 11.5rem);
-  margin-top: 1.2rem;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 14%,
-    #000 86%,
-    transparent
-  );
-  pointer-events: none;
+.hero h1,
+.hero .intro {
+  margin-inline: 0;
 }
-[data-hero-art] canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
+.hero h1 {
+  font-size: clamp(2.7rem, 1rem + 7.4vw, 8.8rem);
+}
+.hero .links {
+  justify-content: flex-start;
 }
 section,
 footer {
-  width: min(88%, 51rem);
+  width: min(90%, 84rem);
   margin: auto;
 }
 section {
@@ -218,11 +231,15 @@ h2 {
   letter-spacing: -0.045em;
   margin-bottom: 2rem;
 }
-h3 {
+h3,
+h4 {
   line-height: 1.45;
   font-size: 1.3rem;
   color: var(--title);
   letter-spacing: -0.025em;
+}
+h4 {
+  font-size: 1.08rem;
 }
 p + p,
 h3 + p,
@@ -256,26 +273,53 @@ details p {
 .skills dd {
   font-size: 0.98rem;
 }
-.job,
-.projects li {
-  position: relative;
-  isolation: isolate;
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: clamp(2.5rem, 8vh, 5rem) 0 1rem;
+  border-block: 1px solid var(--edge);
 }
-.job:before,
-.projects li:before {
-  content: "";
-  position: absolute;
-  inset: -1rem -1.2rem;
-  z-index: -1;
+.facts div {
+  padding: 1.3rem 1.4rem;
+  border-left: 1px solid var(--edge);
+}
+.facts div:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.facts dt {
+  font-size: 0.85rem;
+  color: var(--quiet);
+}
+.facts dd {
+  color: var(--title);
+  font-weight: 680;
+  line-height: 1.5;
+}
+.highlights,
+.credentials {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+.highlights li {
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem 1.4rem;
+  border: 1px solid var(--edge);
   border-radius: 0.8rem;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 14%,
-    #000 86%,
-    transparent
-  );
-  pointer-events: none;
+  background: var(--hover);
+}
+.highlights p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-top: 0.4rem;
 }
 .download {
   display: inline-block;
@@ -286,12 +330,17 @@ details p {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 3rem;
+  gap: 1rem;
 }
 .projects li {
   display: grid;
-  grid-template-columns: 24% minmax(0, 1fr);
+  grid-template-columns: 28% minmax(0, 1fr);
+  align-items: start;
   gap: 1.4rem;
+  padding: 1.4rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.8rem;
+  background: var(--hover);
 }
 .illustration {
   margin-top: 0.25rem;
@@ -308,6 +357,10 @@ details p {
   color: var(--accent);
   margin-top: 0.8rem;
   font-weight: 600;
+}
+.highlights .stack {
+  margin-top: auto;
+  padding-top: 0.8rem;
 }
 details {
   margin-top: 0.9rem;
@@ -350,15 +403,30 @@ details[open] summary:before {
 output {
   display: block;
 }
-.recognition {
-  margin: 2rem 0 0.75rem;
-}
-.credentials a {
-  display: block;
-  border-bottom: 1px solid var(--edge);
+.credentials li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
   padding: 0.8rem 0;
-  font-weight: 520;
+  border-bottom: 1px solid var(--edge);
   font-size: 0.94rem;
+}
+.credentials span {
+  color: var(--quiet);
+}
+:is(section p, .credentials) a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.missing {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: 2rem 5%;
+  text-align: center;
 }
 footer {
   font-size: 0.85rem;
@@ -381,22 +449,6 @@ summary:is(:hover, :focus-visible) {
   background: var(--accent);
   color: var(--paper);
 }
-@media (hover: hover) {
-  .projects li:hover:before,
-  .job:hover:before {
-    background: var(--hover);
-    box-shadow: inset 0 1px var(--edge);
-  }
-  .job:hover h3,
-  .projects li:hover h3 {
-    color: var(--accent);
-  }
-}
-.projects li:focus-within:before,
-.job:focus-within:before {
-  background: var(--hover);
-}
-
 footer {
   padding: 1rem 0 4rem;
 }
@@ -413,18 +465,37 @@ footer {
       background-color 0.18s;
   }
   nav a:after,
-  summary:before,
-  .illustration {
+  summary:before {
     transition: transform 0.22s;
   }
-  .projects li:before,
-  .job:before {
+  #mode :is(.disc, .cut, .rays) {
     transition:
-      background 0.2s,
-      box-shadow 0.2s;
+      transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1),
+      opacity 0.3s;
   }
-  .projects li:is(:hover, :focus-within) .illustration {
-    transform: translateY(-3px);
+}
+@media (min-width: 60rem) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem;
+  }
+  .projects,
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skills {
+    display: grid;
+    column-gap: 3rem;
+  }
+  .split > p {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+}
+@media (max-width: 60rem) {
+  .split > * + * {
+    margin-top: 1.5rem;
   }
 }
 @media (max-width: 48rem) {
@@ -474,6 +545,15 @@ footer {
   .links a:first-child {
     padding: 0.65rem 0.85rem;
   }
+  .highlights,
+  .facts {
+    grid-template-columns: 1fr;
+  }
+  .facts div {
+    padding: 0.8rem 0;
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+  }
   .skills div {
     display: block;
   }
@@ -487,10 +567,6 @@ footer {
   .illustration {
     width: 7.8rem;
   }
-  .job:before,
-  .projects li:before {
-    inset: -0.7rem;
-  }
   section {
     scroll-margin-top: 2.3rem;
   }
@@ -500,7 +576,7 @@ footer {
   .hero {
     padding-top: 3rem;
   }
-  #skills {
+  #experience {
     padding-top: 1.6rem;
   }
 }
@@ -509,7 +585,6 @@ footer {
   .links,
   footer,
   .skip,
-  [data-hero-art],
   details,
   .download {
     display: none;
@@ -519,6 +594,8 @@ footer {
     padding: 1rem 0;
   }
   html[data-mode] {
+    color-scheme: light;
+    --quiet: #444;
     --paper: white;
     --text: #222;
     --title: #111;

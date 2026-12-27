@@ -20,6 +20,9 @@ const inventory = {
   resume: digest(`public/${resume}`),
   dependencies,
   manrope: digest(fontPath),
+  images: Object.fromEntries(
+    ["icon.svg", "social.png"].map((name) => [name, digest(`public/${name}`)]),
+  ),
   assets: readdirSync("public", { recursive: true, withFileTypes: true })
     .filter(
       (file) =>
@@ -60,6 +63,11 @@ if (process.argv.includes("--export")) {
     // License notices contain upstream authors' contact details.
     if (path === "out/notices.txt") {
       assert.equal(digest(path), digest("public/notices.txt"));
+      continue;
+    }
+    const image = inventory.images[path.slice("out/".length)];
+    if (image) {
+      assert.equal(digest(path), image, `Unreviewed image ${path}`);
       continue;
     }
     if (path.endsWith(".woff2")) {

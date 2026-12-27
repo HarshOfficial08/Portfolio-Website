@@ -22,4 +22,6 @@ npm run build
 
 The build generates third-party notices, exports the static site to `out/` and checks the exported files against the reviewed inventory. Serve only `out/` for static hosting.
 
-The main page is in `app/page.tsx`. The decorative hero is independently replaceable in `public/hero-art.js`. See [asset review](ASSETS.md) before changing public files or dependencies.
+Set `SITE_URL` to the full public address, for example `SITE_URL=https://example.com npm run build`, to add the canonical link and social preview image. Without it, both are left out.
+
+The main page is in `app/page.tsx`. See [asset review](ASSETS.md) before changing public files or dependencies.

@@ -108,5 +108,13 @@
     "undici-types 8.9.0 MIT"
   ],
   "manrope": "8f0d4877beac82c6ff9ebc3ea7192e5e711aec7dd6dce36fb82f1461544c4a46",
-  "assets": ["public/Harsh_Kewalramani.pdf", "public/hero-art.js"]
+  "images": {
+    "icon.svg": "7086afaea91dd48fc302f5bff1f0c8384e552b8997c2dc3bb7bf654139501292",
+    "social.png": "9f65c76195a3c7138041441b434ba7ed3a69ef2bd2b523edb1093dc59fdc912a"
+  },
+  "assets": [
+    "public/Harsh_Kewalramani.pdf",
+    "public/icon.svg",
+    "public/social.png"
+  ]
 }

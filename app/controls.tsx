@@ -21,14 +21,23 @@ export function ThemeToggle() {
     }
     sync();
     system.addEventListener("change", sync);
-    return () => system.removeEventListener("change", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      system.removeEventListener("change", sync);
+      window.removeEventListener("storage", sync);
+    };
   }, []);
   function toggle() {
     const value = dark ? "light" : "dark";
     document.documentElement.dataset.mode = value;
     setDark(!dark);
     try {
-      localStorage.setItem("hskMode", value);
+      // Matching the system again means the visitor undid their override.
+      const system = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      if (value === system) localStorage.removeItem("hskMode");
+      else localStorage.setItem("hskMode", value);
     } catch {}
   }
   return (
@@ -36,10 +45,20 @@ export function ThemeToggle() {
       type="button"
       id="mode"
       onClick={toggle}
-      data-dark={dark}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {dark ? "Light" : "Dark"}
+      {/* CSS draws the sun or moon from data-mode, so it is right before hydration. */}
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="moon-cut">
+          <rect width="24" height="24" fill="#fff" />
+          <circle className="cut" cx="17" cy="8" r="7.5" fill="#000" />
+        </mask>
+        <circle className="disc" cx="12" cy="12" r="9" mask="url(#moon-cut)" />
+        <path
+          className="rays"
+          d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.75 1.75M17.65 17.65l1.75 1.75M4.6 19.4l1.75-1.75M17.65 6.35l1.75-1.75"
+        />
+      </svg>
     </button>
   );
 }
@@ -77,7 +96,7 @@ export function Demo({
   );
 }
 
-const sections = ["Skills", "Experience", "Projects", "Connect"];
+const sections = ["Experience", "Projects", "Skills", "Connect"];
 export function SectionNav() {
   const [current, setCurrent] = useState("");
   useEffect(() => {
